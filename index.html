@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Kelvin Lim · 林钦源 — Singapore</title>
+    <meta name="description" content="Personal introduction of Dr. Kelvin Lim (Lim Khim Guan, 林钦源) — Business Operator, Advisor & Builder based in Singapore. Focusing on operations, data analytics, web utilities, and real estate.">
+    <meta name="author" content="Dr. Kelvin Lim">
+    <link rel="canonical" href="https://drkelvinlim.com/">
+
+    <!-- Open Graph / Social Meta -->
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://drkelvinlim.com/">
+    <meta property="og:title" content="Dr. Kelvin Lim · 林钦源 — Singapore">
+    <meta property="og:description" content="I spend my time building businesses, untangling operational bottlenecks, and turning messy data into practical tools.">
+
+    <meta property="og:image" content="https://drkelvinlim.com/kelvinlim.jpg">
+
+    <!-- Structured Data: JSON-LD Person Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Dr. Kelvin Lim",
+      "alternateName": ["Lim Khim Guan", "林钦源"],
+      "honorificPrefix": "Dr.",
+      "jobTitle": "Business Operator, Advisor & Builder",
+      "description": "Business Operator, Advisor & Builder based in Singapore. DBA (Teesside University), MBA (Northumbria University), Data Intelligence & Business Analytics (NUS), Ex-Senior Investigation Officer (SPF), Licensed Real Estate Salesperson (CEA R069425D).",
+      "url": "https://drkelvinlim.com",
+      "image": "https://drkelvinlim.com/kelvinlim.jpg",
+      "email": "mailto:kelvin@drkelvinlim.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/kelvinlim8999/",
+        "https://www.credly.com/users/khim-guan-lim/badges/credly",
+        "https://linktr.ee/drkelvinlim",
+        "https://kelvintools.app",
+        "https://sg1965.com",
+        "https://propertylioncity.com",
+        "https://primekeyanalysis.com"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Singapore",
+        "addressCountry": "SG"
+      },
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Teesside University"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Northumbria University"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "National University of Singapore"
+        }
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "Doctor of Business Administration (DBA)"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "Master of Business Administration (MBA)"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "Data Intelligence & Business Analytics"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "Licensed Real Estate Salesperson (CEA R069425D)"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Google Fonts: Lora & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#FAF9F6] text-[#18181B] font-sans antialiased selection:bg-[#7C5C2E]/15 selection:text-[#18181B]">
+
+    <!-- =====================================================================
+         1. MINIMAL STICKY HEADER
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 w-full bg-[#FAF9F6]/90 backdrop-blur-md border-b border-[#E6E3DC]">
+        <div class="max-w-4xl mx-auto px-6 sm:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Left Domain Brand -->
+                <a href="#" class="font-serif font-semibold text-base sm:text-lg text-[#18181B] tracking-tight hover:text-[#7C5C2E] transition-colors">
+                    drkelvinlim.com
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-7 text-sm font-normal text-[#52525B]">
+                    <a href="#about" class="hover:text-[#18181B] transition-colors">About</a>
+                    <a href="#focus" class="hover:text-[#18181B] transition-colors">Focus</a>
+                    <a href="#credentials" class="hover:text-[#18181B] transition-colors">Credentials</a>
+                    <a href="#contact" class="hover:text-[#18181B] transition-colors">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation" class="md:hidden p-2.5 rounded-lg text-[#52525B] hover:text-[#18181B] hover:bg-stone-200/50 focus:outline-none">
+                    <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#FAF9F6] border-b border-[#E6E3DC] px-6 pt-2 pb-4 space-y-1">
+            <a href="#about" class="mobile-link block py-2 text-sm text-[#52525B] hover:text-[#18181B]">About</a>
+            <a href="#focus" class="mobile-link block py-2 text-sm text-[#52525B] hover:text-[#18181B]">Focus</a>
+            <a href="#credentials" class="mobile-link block py-2 text-sm text-[#52525B] hover:text-[#18181B]">Credentials</a>
+            <a href="#contact" class="mobile-link block py-2 text-sm text-[#52525B] hover:text-[#18181B]">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             2. HERO SECTION
+        ====================================================================== -->
+        <section class="pt-16 pb-16 sm:pt-24 sm:pb-20 border-b border-[#E6E3DC]">
+            <div class="max-w-4xl mx-auto px-6 sm:px-8">
+                <div class="flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-10">
+                <div class="max-w-2xl">
+                    <!-- Subtle Warm Bronze Accent Rule -->
+                    <div class="w-10 h-0.5 bg-[#7C5C2E] mb-6 rounded-full"></div>
+
+                    <!-- Headline -->
+                    <h1 class="font-serif font-semibold text-3xl sm:text-5xl text-[#18181B] tracking-tight leading-tight mb-3">
+                        Dr. Kelvin Lim <span class="text-[#7C5C2E] font-normal mx-1">&middot;</span> <span class="font-normal text-[#52525B]">林钦源</span>
+                    </h1>
+
+                    <!-- Role Subtitle -->
+                    <p class="text-base sm:text-lg font-medium text-[#7C5C2E] mb-5">
+                        Business Operator, Advisor &amp; Builder based in Singapore.
+                    </p>
+
+                    <!-- Lead Paragraph -->
+                    <p class="text-lg sm:text-xl text-[#52525B] font-light leading-relaxed mb-8">
+                        I spend my time building businesses, untangling operational bottlenecks, and turning messy data into practical tools.
+                    </p>
+
+                    <!-- Two Clean Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                        <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#18181B] text-[#FAF9F6] text-sm font-medium hover:bg-zinc-800 transition-colors">
+                            Get in Touch
+                        </a>
+                        <a href="https://www.linkedin.com/in/kelvinlim8999/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-white border border-[#E6E3DC] text-sm font-medium text-[#18181B] hover:border-[#7C5C2E]/60 hover:text-[#7C5C2E] transition-colors">
+                            <span>Connect on LinkedIn</span>
+                            <svg class="w-3.5 h-3.5 text-[#52525B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                    <!-- Portrait -->
+                    <img src="kelvinlim.jpg" alt="Portrait of Dr. Kelvin Lim" width="600" height="600" class="w-40 h-40 md:w-64 md:h-64 shrink-0 rounded-2xl object-cover border border-[#E6E3DC]">
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. ABOUT ME SECTION
+        ====================================================================== -->
+        <section id="about" class="py-16 sm:py-24 border-b border-[#E6E3DC]">
+            <div class="max-w-4xl mx-auto px-6 sm:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
+                    <!-- Left Column Heading -->
+                    <div class="md:col-span-4">
+                        <span class="text-xs font-medium uppercase tracking-[0.18em] text-[#7C5C2E] block mb-2">
+                            Introduction
+                        </span>
+                        <h2 class="font-serif font-semibold text-2xl sm:text-3xl text-[#18181B] tracking-tight">
+                            About Me
+                        </h2>
+                    </div>
+
+                    <!-- Right Column Narrative -->
+                    <div class="md:col-span-8 space-y-5 text-base sm:text-[17px] text-[#52525B] leading-[1.85]">
+                        <p class="text-[#18181B] font-normal">
+                            Hi, I’m Kelvin. Over the past twenty-plus years in Singapore, my work has moved across a few different worlds—public service, multi-outlet retail and automotive operations, real estate, and more recently, data analytics and software tools.
+                        </p>
+
+                        <p>
+                            I started my career as a <strong class="font-medium text-[#18181B]">Police Officer with the Singapore Police Force</strong>, where I learned how to dig past surface symptoms, verify facts, and stay calm when things get complicated.
+                        </p>
+
+                        <p>
+                            From there, I stepped into the private sector—co-founding and running <strong class="font-medium text-[#18181B]">Unique Motorsports Pte Ltd</strong>, scaling a multi-outlet motorcycle and automotive business to five locations and over 100 staff, handling everything from daily branch operations and international supplier sourcing to corporate and government fleet contracts. Since then, I’ve managed retail and wellness operations, worked in automotive financing, and advised clients as a licensed real estate salesperson.
+                        </p>
+
+                        <p>
+                            Along the way, I kept studying to sharpen how I think about business and technology. I completed an <strong class="font-medium text-[#18181B]">MBA</strong> (Northumbria University), earned a <strong class="font-medium text-[#18181B]">Doctor of Business Administration (DBA)</strong> from Teesside University, and recently trained in <strong class="font-medium text-[#18181B]">Data Intelligence and Business Analytics at NUS</strong> alongside cybersecurity certifications.
+                        </p>
+
+                        <p>
+                            Today, I enjoy sitting at the intersection of hands-on operations and modern tech—whether that means helping a business owner streamline workflows, analyzing margins with Python and Power BI, or building simple browser utilities on <a href="https://kelvintools.app" target="_blank" rel="noopener noreferrer" class="text-[#7C5C2E] underline decoration-[#7C5C2E]/40 underline-offset-4 hover:decoration-[#7C5C2E] transition-colors font-medium">KelvinTools</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. WHAT I'M FOCUSED ON NOW (SYMMETRICAL 6-CARD GRID)
+        ====================================================================== -->
+        <section id="focus" class="py-16 sm:py-24 border-b border-[#E6E3DC]">
+            <div class="max-w-4xl mx-auto px-6 sm:px-8">
+                <div class="mb-10 sm:mb-12">
+                    <span class="text-xs font-medium uppercase tracking-[0.18em] text-[#7C5C2E] block mb-2">
+                        Current Work
+                    </span>
+                    <h2 class="font-serif font-semibold text-2xl sm:text-3xl text-[#18181B] tracking-tight">
+                        What I’m Focused On Now
+                    </h2>
+                </div>
+
+                <!-- Symmetrical 6-Card Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Card 1: Business & Operational Advisory -->
+                    <article class="p-6 sm:p-7 rounded-2xl bg-white border border-[#E6E3DC] hover:border-[#7C5C2E]/50 transition-colors">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#7C5C2E]"></span>
+                            <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">01</span>
+                        </div>
+                        <h3 class="font-serif font-semibold text-lg sm:text-xl text-[#18181B] mb-2.5">
+                            Business &amp; Operational Advisory
+                        </h3>
+                        <p class="text-sm sm:text-[15px] text-[#52525B] leading-relaxed">
+                            Working with founders and SME leaders on practical digital workflows, multi-branch operations, and cross-border supply chains.
+                        </p>
+                    </article>
+
+                    <!-- Card 2: Data Analytics & Practical AI -->
+                    <article class="p-6 sm:p-7 rounded-2xl bg-white border border-[#E6E3DC] hover:border-[#7C5C2E]/50 transition-colors">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#7C5C2E]"></span>
+                            <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">02</span>
+                        </div>
+                        <h3 class="font-serif font-semibold text-lg sm:text-xl text-[#18181B] mb-2.5">
+                            Data Analytics &amp; Practical AI
+                        </h3>
+                        <p class="text-sm sm:text-[15px] text-[#52525B] leading-relaxed">
+                            Using Python, Power BI, and automation to replace manual spreadsheet work with clear, usable numbers.
+                        </p>
+                    </article>
+
+                    <!-- Card 3: Building Web Utilities -->
+                    <article class="p-6 sm:p-7 rounded-2xl bg-white border border-[#E6E3DC] hover:border-[#7C5C2E]/50 transition-colors">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#7C5C2E]"></span>
+                                <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">03</span>
+                            </div>
+                            <a href="https://kelvintools.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-[#7C5C2E] hover:text-[#18181B] transition-colors">
+                                <span>kelvintools.app</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                            </a>
+                        </div>
+                        <h3 class="font-serif font-semibold text-lg sm:text-xl text-[#18181B] mb-2.5">
+                            Building Web Utilities
+                        </h3>
+                        <p class="text-sm sm:text-[15px] text-[#52525B] leading-relaxed">
+                            Developing lightweight, browser-based tools at <a href="https://kelvintools.app" target="_blank" rel="noopener noreferrer" class="text-[#7C5C2E] underline decoration-[#7C5C2E]/40 underline-offset-4 hover:decoration-[#7C5C2E]">kelvintools.app</a> designed to solve everyday business and calculation tasks without bloat.
+                        </p>
+                    </article>
+
+                    <!-- Card 4: Teaching & Website Enablement -->
+                    <article class="p-6 sm:p-7 rounded-2xl bg-white border border-[#E6E3DC] hover:border-[#7C5C2E]/50 transition-colors">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#7C5C2E]"></span>
+                                <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">04</span>
+                            </div>
+                            <a href="https://sg1965.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-[#7C5C2E] hover:text-[#18181B] transition-colors">
+                                <span>sg1965.com</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                            </a>
+                        </div>
+                        <h3 class="font-serif font-semibold text-lg sm:text-xl text-[#18181B] mb-2.5">
+                            Teaching &amp; Website Enablement
+                        </h3>
+                        <p class="text-sm sm:text-[15px] text-[#52525B] leading-relaxed">
+                            Helping entrepreneurs, professionals, and beginners build and host fast, modern websites without heavy agency fees or complex coding—sharing step-by-step guides and workshops through <a href="https://sg1965.com" target="_blank" rel="noopener noreferrer" class="text-[#7C5C2E] underline decoration-[#7C5C2E]/40 underline-offset-4 hover:decoration-[#7C5C2E]">sg1965.com</a>.
+                        </p>
+                    </article>
+
+                    <!-- Card 5: Property Lion City -->
+                    <article class="p-6 sm:p-7 rounded-2xl bg-white border border-[#E6E3DC] hover:border-[#7C5C2E]/50 transition-colors">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#7C5C2E]"></span>
+                                <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">05</span>
+                            </div>
+                            <a href="https://propertylioncity.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-[#7C5C2E] hover:text-[#18181B] transition-colors">
+                                <span>propertylioncity.com</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                            </a>
+                        </div>
+                        <h3 class="font-serif font-semibold text-lg sm:text-xl text-[#18181B] mb-2.5">
+                            Property Lion City
+                        </h3>
+                        <p class="text-sm sm:text-[15px] text-[#52525B] leading-relaxed">
+                            Sharing residential, commercial, and industrial project insights, market updates, and property listings across Singapore at <a href="https://propertylioncity.com" target="_blank" rel="noopener noreferrer" class="text-[#7C5C2E] underline decoration-[#7C5C2E]/40 underline-offset-4 hover:decoration-[#7C5C2E]">propertylioncity.com</a>.
+                        </p>
+                    </article>
+
+                    <!-- Card 6: PrimeKey Analysis -->
+                    <article class="p-6 sm:p-7 rounded-2xl bg-white border border-[#E6E3DC] hover:border-[#7C5C2E]/50 transition-colors">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#7C5C2E]"></span>
+                                <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">06</span>
+                            </div>
+                            <a href="https://primekeyanalysis.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-[#7C5C2E] hover:text-[#18181B] transition-colors">
+                                <span>primekeyanalysis.com</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                            </a>
+                        </div>
+                        <h3 class="font-serif font-semibold text-lg sm:text-xl text-[#18181B] mb-2.5">
+                            PrimeKey Analysis
+                        </h3>
+                        <p class="text-sm sm:text-[15px] text-[#52525B] leading-relaxed">
+                            Publishing data-driven property research and practical guides to help Singapore home buyers and sellers make clearer decisions at <a href="https://primekeyanalysis.com" target="_blank" rel="noopener noreferrer" class="text-[#7C5C2E] underline decoration-[#7C5C2E]/40 underline-offset-4 hover:decoration-[#7C5C2E]">primekeyanalysis.com</a>.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. CREDENTIALS & MILESTONES SECTION
+        ====================================================================== -->
+        <section id="credentials" class="py-16 sm:py-20 border-b border-[#E6E3DC] bg-[#F5F3EE]/60">
+            <div class="max-w-4xl mx-auto px-6 sm:px-8 space-y-8">
+                <!-- Section Header -->
+                <div>
+                    <span class="text-xs font-medium uppercase tracking-[0.18em] text-[#7C5C2E] block mb-2">
+                        Background &amp; Verification
+                    </span>
+                    <h2 class="font-serif font-semibold text-2xl sm:text-3xl text-[#18181B] tracking-tight">
+                        Credentials &amp; Milestones
+                    </h2>
+                </div>
+
+                <!-- Four Structured Credential Anchor Rows -->
+                <div class="rounded-2xl bg-white border border-[#E6E3DC] divide-y divide-[#E6E3DC]">
+                    <!-- 1. Degrees -->
+                    <div class="p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
+                        <div class="md:col-span-4">
+                            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#7C5C2E]">
+                                Degrees
+                            </span>
+                        </div>
+                        <div class="md:col-span-8 text-sm sm:text-[15px] text-[#52525B] leading-relaxed">
+                            <span class="font-medium text-[#18181B]">Doctor of Business Administration (DBA)</span>, Teesside University
+                            <span class="text-[#7C5C2E] mx-1.5">&middot;</span>
+                            <span class="font-medium text-[#18181B]">Master of Business Administration (MBA)</span>, Northumbria University
+                            <span class="text-[#7C5C2E] mx-1.5">&middot;</span>
+                            <span class="font-medium text-[#18181B]">Bachelor of Business Administration (BBA)</span>, Western Sydney University
+                        </div>
+                    </div>
+
+                    <!-- 2. Technical & Security Training -->
+                    <div class="p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
+                        <div class="md:col-span-4">
+                            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#7C5C2E]">
+                                Technical &amp; Security Training
+                            </span>
+                        </div>
+                        <div class="md:col-span-8 text-sm sm:text-[15px] text-[#52525B] leading-relaxed">
+                            <span class="font-medium text-[#18181B]">NUS School of Computing</span> — Data Intelligence &amp; Business Analytics (SCTP)
+                            <span class="text-[#7C5C2E] mx-1.5">&middot;</span>
+                            <span class="font-medium text-[#18181B]">NTUC LearningHub</span> — (ISC)&sup2; CISSP &amp; CompTIA Security+ Training
+                        </div>
+                    </div>
+
+                    <!-- 3. Career & Industry Anchors -->
+                    <div class="p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline">
+                        <div class="md:col-span-4">
+                            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#7C5C2E]">
+                                Career &amp; Industry Anchors
+                            </span>
+                        </div>
+                        <div class="md:col-span-8 text-sm sm:text-[15px] text-[#52525B] leading-relaxed">
+                            <span class="font-medium text-[#18181B]">Associate Senior Marketing Director</span>, Huttons Asia Pte Ltd (CEA R069425D)
+                            <span class="text-[#7C5C2E] mx-1.5">&middot;</span>
+                            <span class="font-medium text-[#18181B]">Former General Manager</span>, Swee Seng Credit Pte Ltd (Aug 2025 – Feb 2026)
+                            <span class="text-[#7C5C2E] mx-1.5">&middot;</span>
+                            <span class="font-medium text-[#18181B]">Managing Director &amp; Co-Founder</span>, Unique Motorsports Pte Ltd (scaled to 5 outlets, 100+ staff &amp; S$8M+ annual revenue)
+                            <span class="text-[#7C5C2E] mx-1.5">&middot;</span>
+                            <span class="font-medium text-[#18181B]">Ex-Senior Investigation Officer</span>, Singapore Police Force
+                        </div>
+                    </div>
+
+                    <!-- 4. Digital Badges & Verification -->
+                    <div class="p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start">
+                        <div class="md:col-span-4 pt-1">
+                            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#7C5C2E]">
+                                Digital Badges &amp; Verification
+                            </span>
+                        </div>
+                        <div class="md:col-span-8 space-y-4">
+                            <div class="flex flex-wrap gap-2">
+                                <a href="https://www.credly.com/users/khim-guan-lim/badges/credly" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF9F6] border border-[#E6E3DC] text-xs sm:text-[13px] font-medium text-[#18181B] hover:border-[#7C5C2E]/60 hover:text-[#7C5C2E] transition-colors">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#7C5C2E]"></span>
+                                    <span>Make Agentic AI Work for You</span>
+                                </a>
+                                <a href="https://www.credly.com/users/khim-guan-lim/badges/credly" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF9F6] border border-[#E6E3DC] text-xs sm:text-[13px] font-medium text-[#18181B] hover:border-[#7C5C2E]/60 hover:text-[#7C5C2E] transition-colors">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#7C5C2E]"></span>
+                                    <span>Generative AI in Action</span>
+                                </a>
+                                <a href="https://www.credly.com/users/khim-guan-lim/badges/credly" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF9F6] border border-[#E6E3DC] text-xs sm:text-[13px] font-medium text-[#18181B] hover:border-[#7C5C2E]/60 hover:text-[#7C5C2E] transition-colors">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#7C5C2E]"></span>
+                                    <span>Data Literacy</span>
+                                </a>
+                                <a href="https://www.credly.com/users/khim-guan-lim/badges/credly" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF9F6] border border-[#E6E3DC] text-xs sm:text-[13px] font-medium text-[#18181B] hover:border-[#7C5C2E]/60 hover:text-[#7C5C2E] transition-colors">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#7C5C2E]"></span>
+                                    <span>Web Development Fundamentals</span>
+                                </a>
+                                <a href="https://www.credly.com/users/khim-guan-lim/badges/credly" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF9F6] border border-[#E6E3DC] text-xs sm:text-[13px] font-medium text-[#18181B] hover:border-[#7C5C2E]/60 hover:text-[#7C5C2E] transition-colors">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#7C5C2E]"></span>
+                                    <span>Cloud Computing Fundamentals</span>
+                                </a>
+                            </div>
+
+                            <!-- Proof Links -->
+                            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-sm">
+                                <a href="https://www.credly.com/users/khim-guan-lim/badges/credly" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-[#7C5C2E] hover:text-[#18181B] transition-colors">
+                                    <span>View all badges on Credly &rarr;</span>
+                                </a>
+                                <a href="https://www.linkedin.com/in/kelvinlim8999/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-[#52525B] hover:text-[#18181B] transition-colors">
+                                    <span>Full career record on LinkedIn &rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         6. CLEAN, WELL-SPACED FOOTER / CONTACT SECTION
+    ====================================================================== -->
+    <footer id="contact" class="py-16 sm:py-20 bg-[#FAF9F6]">
+        <div class="max-w-4xl mx-auto px-6 sm:px-8">
+            <!-- Top Contact Block -->
+            <div class="max-w-xl space-y-4">
+                <h2 class="font-serif font-semibold text-2xl sm:text-3xl text-[#18181B] tracking-tight">
+                    Say Hello
+                </h2>
+                <p class="text-base text-[#52525B] leading-relaxed">
+                    Always happy to trade notes on operations, data, or building things in Singapore.
+                </p>
+
+                <!-- Email Action Row -->
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                    <a href="mailto:kelvin@drkelvinlim.com" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#18181B] text-[#FAF9F6] text-sm font-medium hover:bg-zinc-800 transition-colors">
+                        kelvin@drkelvinlim.com
+                    </a>
+                    <button type="button" onclick="copyEmail()" id="copy-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#E6E3DC] text-sm font-medium text-[#18181B] hover:border-[#7C5C2E]/60 hover:text-[#7C5C2E] transition-colors cursor-pointer" title="Copy email address">
+                        <svg class="w-4 h-4 text-[#52525B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                        <span>Copy Email</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Divider & Bottom Bar -->
+            <div class="border-t border-[#E6E3DC] pt-6 mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm text-[#52525B]">
+                <!-- Left Copyright -->
+                <div>
+                    &copy; 2026 Dr. Kelvin Lim &middot; Singapore
+                </div>
+
+                <!-- Right Profile & Social Links -->
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <a href="https://www.linkedin.com/in/kelvinlim8999/" target="_blank" rel="noopener noreferrer" class="hover:text-[#7C5C2E] transition-colors">
+                        LinkedIn
+                    </a>
+                    <a href="https://www.credly.com/users/khim-guan-lim/badges/credly" target="_blank" rel="noopener noreferrer" class="hover:text-[#7C5C2E] transition-colors">
+                        Credly
+                    </a>
+                    <a href="https://linktr.ee/drkelvinlim" target="_blank" rel="noopener noreferrer" class="font-medium text-[#18181B] hover:text-[#7C5C2E] transition-colors">
+                        Linktree (Socials)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Subtle Copy Toast Notification -->
+    <div id="copy-toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-[#18181B] text-[#FAF9F6] text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+        <span>Email copied to clipboard</span>
+    </div>
+
+    <!-- Vanilla JavaScript for Mobile Nav & Clipboard Copy -->
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+
+        menuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            iconOpen.classList.toggle('hidden', isHidden);
+            iconClose.classList.toggle('hidden', !isHidden);
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            });
+        });
+
+        // One-click email copy with toast notification (uses execCommand for iframe reliability)
+        let toastTimeout;
+        function copyEmail() {
+            const email = 'kelvin@drkelvinlim.com';
+            const toast = document.getElementById('copy-toast');
+            const textarea = document.createElement('textarea');
+            textarea.value = email;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                toast.classList.remove('opacity-0', 'translate-y-2');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                    toast.classList.add('opacity-0', 'translate-y-2');
+                }, 2400);
+            } catch (err) {
+                // Fallback: user can click the mailto link directly
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+    </script>
+</body>
+</html>
